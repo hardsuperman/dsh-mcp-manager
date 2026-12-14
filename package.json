@@ -1,0 +1,101 @@
+{
+  "name": "dsh-mcp-manager",
+  "version": "0.1.0",
+  "description": "MCP manager settings page for DeepSeek Harness 0.3: list, enable, configure, restart and add MCP servers from the browser, with durable profile-patch writes, live connection state and per-project tool bindings.",
+  "license": "MIT",
+  "author": "dsh-mcp-manager contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hardsuperman/dsh-mcp-manager.git"
+  },
+  "homepage": "https://github.com/hardsuperman/dsh-mcp-manager#readme",
+  "bugs": {
+    "url": "https://github.com/hardsuperman/dsh-mcp-manager/issues"
+  },
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "mcp",
+    "model-context-protocol",
+    "mcp-manager",
+    "web-ui"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs",
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/import.js"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.3.0-rc.1 <0.4.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    },
+    "compatibility": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0-0",
+      "dshReleases": {
+        "0.3.0-rc.1": "compatible"
+      }
+    }
+  },
+  "dshhub": {
+    "schemaVersion": 1,
+    "displayName": "dsh-mcp-manager",
+    "summary": "在设置页管理 MCP 服务器：启用/停用、编辑、重启、导入、按项目绑定工具范围。Manage MCP servers from Settings: enable, edit, restart, import and scope their tools per project.",
+    "categories": [
+      "MCP",
+      "Web UI",
+      "设置"
+    ],
+    "surfaces": [
+      "host",
+      "web"
+    ],
+    "capabilities": {
+      "provides": []
+    },
+    "compatibility": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0-0",
+      "node": ">=20"
+    },
+    "permissions": {
+      "network": []
+    }
+  }
+}

@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: npm pack + GitHub release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Test
+        run: node test/smoke.mjs
+
+      - name: Pack
+        run: npm pack --json > pack.json && node -e "console.log(require('./pack.json')[0].filename)"
+
+      - name: Attach the tarball to the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "*.tgz"
+          generate_release_notes: true
+
+      # Publishing to npm stays a deliberate manual step; see RELEASING.md.
+      - name: Publish to npm (manual dispatch only)
+        if: false
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
